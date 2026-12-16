@@ -1,8 +1,8 @@
 # AquaControl Studio
 
-A clean-room, standard-user Windows dashboard and serial telemetry sender for compatible AIO cooler LCD controllers. AquaControl Studio sends live numeric telemetry (temperature and fan/pump RPM) to the controller firmware over USB serial.
+A standard-user Windows dashboard and serial telemetry sender for compatible AIO cooler LCD controllers. AquaControl Studio sends live numeric telemetry (temperature and fan/pump RPM) to the controller firmware over USB serial.
 
-> **Note:** The documented SmartMonitor serial protocol carries numeric telemetry only; custom host-to-LCD image, GIF, or framebuffer uploads are not supported by the controller protocol.
+> **Note:** The documented AIO cooler serial protocol carries numeric telemetry only; custom host-to-LCD image, GIF, or framebuffer uploads are not supported by the controller protocol.
 
 ## Features
 
@@ -11,7 +11,7 @@ A clean-room, standard-user Windows dashboard and serial telemetry sender for co
 - **Customizable Theme**: Live accent color picker with **8 persistent Saved Color slots**, optional **Rainbow** mode with adjustable speed, and one-click reset.
 - **Bilingual UI (`EN` / `ES`)**: Defaults to English, automatically detects Spanish Windows locales, and remembers your choice.
 - **Optional Per-User Startup**: Opt-in **Start with Windows** (`HKCU\...\Run` with `--tray`), never machine-wide and never elevated.
-- **Dual Serial Profiles**: Supports the 5-byte SmartMonitor telemetry stream and the community-documented 23-byte Temp-DISP compatibility profile (1,000,000 baud, 8N1).
+- **Dual Serial Profiles**: Supports the 5-byte telemetry stream and the community-documented 23-byte Temp-DISP compatibility profile (1,000,000 baud, 8N1).
 - **Flexible Telemetry Sources**: Reads from Windows/user-mode sensors, the bundled standard-user LibreHardwareMonitor sidecar, NVIDIA NVML, MSI Afterburner shared memory, and an optional loopback-only HWiNFO REST endpoint.
 - **Optional Read-Only RPM Reader**: One-time-UAC Windows service (`AquaControlSensorBroker`) for systems where motherboard/CPU cooler RPM is restricted from standard users. Exposes `READ_RPM` only over a per-user ACL'd named pipe — no fan or pump control.
 
@@ -23,8 +23,6 @@ Download the latest release from **GitHub Releases**:
 
 - **Installer (recommended)**: `AquaControlStudio-Setup.exe` (per-user install under `%LocalAppData%\AquaControlStudio`, no admin required).
 - **Portable ZIP**: `AquaControlStudio-win-x64.zip` — extract anywhere and run `AquaControlStudio.exe`.
-
-Close the original SmartMonitor LCD app before starting AquaControl Studio, as only one application can hold the cooler's serial port at a time.
 
 ## Optional RPM Reader & Local CPU Sensors
 
