@@ -154,9 +154,6 @@ internal sealed class FanSensorReader : IDisposable
     {
         try
         {
-            // This machine's cooler/pump RPM is provided by ASUS AIC2. Prefer
-            // that named read-only property over generic Super I/O Fan #1,
-            // which can exist but report a stale/unused zero channel.
             var asus = ReadAsusAic2();
             if (asus is double asusRpm && asusRpm > 0)
                 return new FanReading(asusRpm, "ASUS AIC2 RPM", "ASUS AIC2 RPM available");
