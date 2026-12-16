@@ -1,0 +1,84 @@
+# Sample render dimensions only. The original executable did not identify the
+# LCD's native resolution, so adjust these to fit your device preview.
+[canvas]
+width = 240
+height = 240
+rotation = 0
+mask = "circle"
+background = "#071522"
+gradient_start = "#071522"
+gradient_end = "#123A52"
+gradient_angle_deg = 90
+font_path = "C:\\Windows\\Fonts\\segoeui.ttf"
+# Optional PNG, JPEG, WebP, BMP, or animated GIF. Paths are relative to this file.
+# background_image = "assets/background.gif"
+
+# HWiNFO 8.61 beta or newer: enable its local REST API and paste the sensor
+# JSON endpoint from HWiNFO_REST_API.pdf. Only loopback URLs are accepted.
+[hwinfo]
+sensor_url = ""
+
+# Available metrics include cpu_usage_pct, cpu_temperature_c, cpu_frequency_mhz,
+# gpu_usage_pct, gpu_temperature_c, memory_used_gib, memory_total_gib,
+# memory_percent, fan_rpm, gpu_fan_rpm, and clock.
+[[widgets]]
+kind = "text"
+metric = "cpu_temperature_c"
+label = "CPU"
+x = 30
+y = 35
+font_size = 24
+color = "#F4FAFF"
+
+[[widgets]]
+kind = "text"
+metric = "gpu_temperature_c"
+label = "GPU"
+x = 30
+y = 68
+font_size = 18
+color = "#BDE7F2"
+
+[[widgets]]
+kind = "arc"
+metric = "cpu_usage_pct"
+x = 120
+y = 145
+radius = 72
+thickness = 8
+max_value = 100
+color = "#52E0B1"
+track_color = "#244154"
+
+[[widgets]]
+kind = "bar"
+metric = "memory_percent"
+label = "RAM"
+x = 35
+y = 205
+width = 170
+height = 8
+max_value = 100
+color = "#55B8FF"
+track_color = "#244154"
+
+[[widgets]]
+kind = "text"
+metric = "clock"
+x = 82
+y = 12
+font_size = 14
+color = "#D5E8F2"
+
+# Stream telemetry to the supported LCD controller while this app is open.
+# The first frame can activate the firmware-rendered screen; periodic frames
+# keep it active. CPU temperature must be numeric before sending. If selected
+# RPM is unavailable, the 5-byte wire field sends 0 as a protocol fallback;
+# the dashboard continues to show the reading as unavailable (--).
+[wire]
+enabled = true
+interval_ms = 1000
+protocol = "smart-monitor"
+fan_source = "cpu-cooler" # or "gpu"
+# temperature_raw = 45
+# fan_raw = 1200

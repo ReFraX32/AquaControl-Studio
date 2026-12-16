@@ -1,0 +1,24 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# .NET build artifacts
+/sensor-agent/bin/
+/sensor-agent/obj/
+/sensor-broker/bin/
+/sensor-broker/obj/
+
+# Installer output
+/dist/
+/installer/Output/
+
+# Do not commit third-party installer binaries
+/third_party/PawnIO/*.exe
+
+# IDE / OS
+.vs/
+.vscode/
+*.pdb
+*.user
+Thumbs.db
+Desktop.ini

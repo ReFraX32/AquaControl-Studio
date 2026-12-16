@@ -1,0 +1,56 @@
+[package]
+name = "aio-lcd-rs"
+version = "1.0.0"
+edition = "2021"
+description = "Standard-user AIO cooling telemetry dashboard"
+license = "MIT"
+build = "build.rs"
+
+[[bin]]
+name = "AquaControlStudio"
+path = "src/main.rs"
+
+[features]
+default = ["nvidia"]
+nvidia = ["dep:nvml-wrapper"]
+
+[dependencies]
+ab_glyph = "0.2"
+anyhow = "1.0"
+chrono = { version = "0.4", features = ["clock"] }
+clap = { version = "4.5", features = ["derive"] }
+ctrlc = "3.4"
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow"] }
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "jpeg", "png", "webp"] }
+imageproc = "0.25"
+nvml-wrapper = { version = "0.11", optional = true }
+rfd = "0.17.2"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serialport = "4.7"
+sha2 = "0.10"
+sysinfo = "0.37"
+tray-icon = "0.26.1"
+toml = "0.9"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.61.3", default-features = false, features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Pipes",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+winres = "0.1"
