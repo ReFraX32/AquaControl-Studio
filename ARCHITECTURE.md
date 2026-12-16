@@ -1,7 +1,5 @@
 # AquaControl Studio architecture
 
-Updated: 2026-12-01
-
 ## Product behavior
 
 AquaControl Studio is a standard-user Windows desktop/tray application that periodically sends a small telemetry packet over the cooler's serial controller. The five-byte protocol does not carry pixels. The AIO firmware renders its own LCD screen from telemetry fields; no custom image upload path has been established.
@@ -14,7 +12,7 @@ The desktop app can show richer telemetry and a software layout preview. That pr
 | --- | --- | --- |
 | Desktop UI, tray and render preview | `src/gui.rs`, `src/render.rs`, `src/i18n.rs` | Water-themed dashboard, English/Spanish localization with OS detection and remembered user choice, tray/close behavior, user controls, telemetry refresh, local layout preview and serial updates. |
 | Settings and layout schema | `src/config.rs`, `layout.toml` | User-editable language preference, canvas, widgets, wire profile, interval, fan source, overrides and HWiNFO endpoint. |
-| Serial protocol | `src/protocol.rs` | Encodes the documented five-byte SmartMonitor frame and optional separately sourced Temp-DISP profile. |
+| Serial protocol | `src/protocol.rs` | Encodes the documented five-byte frame and optional separately sourced Temp-DISP profile. |
 | Serial transport | `src/transport.rs` | Port discovery, serial configuration, connection/reconnection and writes. |
 | Telemetry aggregation | `src/telemetry.rs` | CPU/GPU/memory metrics and available user-mode sensor sources. |
 | Standard-user sensor sidecar | `sensor-agent/`, `src/sensor_bridge.rs` | Bundled self-contained LibreHardwareMonitor sidecar; launched hidden and queried locally by the app. |
@@ -33,7 +31,7 @@ The desktop app can show richer telemetry and a software layout preview. That pr
 5. The LCD sender requires a numeric CPU temperature. It encodes the selected fan reading; if that selected fan reading is unavailable, the five-byte wire field uses numeric zero. The dashboard still shows the reading as unavailable (`--`) and explains the fallback.
 6. The serial transport sends the frame at the configured interval. Repeated telemetry is the only identified way the application keeps the firmware-driven display active.
 
-For this inspected PC, direct standard-user access to ASUS AIC2 COM was denied (`0x80070005`). The installed broker successfully returned live ASUS AIC2 RPM, with recent reads around 1,566–1,582 RPM. Hardware and readings vary by system.
+Direct standard-user access to ASUS AIC2 COM was denied (`0x80070005`). The installed broker successfully returned live ASUS AIC2 RPM, with recent reads around 1,566–1,582 RPM. Hardware and readings vary by system.
 
 ## RPM broker contract and safety boundary
 
@@ -52,8 +50,6 @@ For this inspected PC, direct standard-user access to ASUS AIC2 COM was denied (
 The broker is optional. If not installed/running or if the firmware/vendor service exposes no tachometer, the UI should report the failure and keep the display frame behavior safe. Never represent zero as a measured RPM in the UI.
 
 ## Build/package
-
-From `D:\Downloads\SmartLCD\aio-lcd-rs`:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package-release.ps1
